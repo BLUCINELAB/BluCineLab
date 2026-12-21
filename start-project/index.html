@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://blucinelab.it/asset/portfolio/production-set.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/asset/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=20261221-v12">
   <style>
     .enquiry-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(18rem,4fr);gap:clamp(2rem,7vw,8rem);align-items:start}
     .enquiry-form{display:grid;gap:1.25rem}
@@ -35,23 +35,18 @@
     .enquiry-aside p{max-width:34ch}
     @media(max-width:800px){.enquiry-wrap,.enquiry-grid{grid-template-columns:1fr}.enquiry-aside{position:static}.enquiry-field--wide{grid-column:auto}}
   </style>
-</head>
+<link rel="alternate" hreflang="en" href="https://blucinelab.it/start-project/"><link rel="alternate" hreflang="it" href="https://blucinelab.it/it/contatti/"><link rel="alternate" hreflang="x-default" href="https://blucinelab.it/start-project/"><meta property="og:locale" content="en_GB"></head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="/">BluCineLab <small>Bologna / Italy</small></a>
-    <nav class="main-nav" aria-label="Primary navigation"><a href="/work/">Work</a><a href="/image-practice/">Image practice</a><a href="/people/">People</a><a href="/services/">Services</a><a href="/studio/">Studio</a></nav>
-    <a class="header-contact" href="/start-project/" aria-current="page">Start a project ↗</a>
-  </header>
+  <a class="skip-link" href="#content">Skip to content</a><header class="site-header"><a class="wordmark" href="/">BluCineLab <small>Bologna / Italy</small></a><nav class="main-nav" aria-label="Primary navigation"><a href="/work/">Work</a><a href="/image-practice/">Image practice</a><a href="/people/">People</a><a href="/services/">Services</a><a href="/production-in-italy/">Production in Italy</a><a href="/studio/">Studio</a></nav><div class="header-actions"><a class="header-contact" href="/start-project/">Start a project</a><a class="language-switch" href="/it/contatti/" lang="it">IT</a></div></header>
   <main id="content" class="page-shell">
     <section class="page-hero section--red">
       <p class="eyebrow">Project enquiry · Direct to the studio</p>
-      <h1 class="page-title page-title--wide">A brief can be rough. The responsibility <em>cannot.</em></h1>
+      <h1 class="page-title page-title--wide">Let’s discuss <em>your project.</em></h1>
       <div class="page-hero__meta"><p>Film<br>Photography<br>Creative direction</p><p>Culture<br>Fashion<br>Sound / space</p><p>Production support<br>in Italy</p></div>
     </section>
     <section class="section">
       <div class="enquiry-wrap">
-        <form class="enquiry-form" data-enquiry-form>
+        <div><p class="lead enquiry-intro">Tell us what you are making. <a href="mailto:blucinelab@gmail.com">Email us directly</a>, or prepare a structured brief below.</p><noscript><p class="status-note">Write directly to <a href="mailto:blucinelab@gmail.com">blucinelab@gmail.com</a>. The brief builder requires JavaScript.</p></noscript><form class="enquiry-form" data-enquiry-form method="post" hidden><fieldset data-enquiry-fields disabled>
           <div class="enquiry-grid">
             <div class="enquiry-field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
             <div class="enquiry-field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -62,10 +57,9 @@
             <div class="enquiry-field enquiry-field--wide"><label for="reference">Brief / reference link</label><input id="reference" name="reference" type="url" inputmode="url" placeholder="https://"></div>
             <div class="enquiry-field enquiry-field--wide"><label for="brief">What are you trying to make or solve? *</label><textarea id="brief" name="brief" required placeholder="Tell us what the project needs to do, what is already decided and where the uncertainty is."></textarea></div>
           </div>
-          <div class="enquiry-actions"><button class="enquiry-button" type="submit">Prepare email ↗</button><button class="enquiry-button enquiry-button--secondary" type="button" data-copy-enquiry>Copy brief</button></div>
-          <p class="enquiry-note">This page does not upload or store your brief. “Prepare email” opens your mail app with the information above already structured. Prefer writing directly? <a href="mailto:blucinelab@gmail.com">blucinelab@gmail.com</a>.</p>
-          <noscript><p class="status-note">JavaScript is disabled. Please email your brief directly to blucinelab@gmail.com.</p></noscript>
-        </form>
+          <div class="enquiry-actions"><button class="enquiry-button" type="button" data-prepare-enquiry>Open email draft ↗</button><button class="enquiry-button enquiry-button--secondary" type="button" data-copy-enquiry>Copy brief</button></div>
+          <p class="enquiry-note">Your brief remains on your device. Open a draft or copy it into your preferred email app; you still need to send it. No data is submitted by this website.</p><p class="enquiry-status" data-enquiry-status role="status" aria-live="polite"></p><div data-enquiry-preview hidden><label for="enquiry-preview">Prepared brief (select and copy)</label><textarea id="enquiry-preview" readonly rows="9"></textarea></div>
+        </fieldset></form></div>
         <aside class="enquiry-aside">
           <p class="eyebrow">Useful in the first message</p>
           <h2>Enough context to make the next decision.</h2>
@@ -76,7 +70,7 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="footer-grid"><p class="footer-title">Direction before production.</p><nav class="footer-nav" aria-label="Footer navigation"><a href="/work/">Work</a><a href="/image-practice/">Image practice</a><a href="/people/">People</a><a href="/services/">Services</a><a href="/studio/">Studio</a></nav><nav class="footer-nav" aria-label="Social links"><a href="mailto:blucinelab@gmail.com">Email</a><a href="https://www.instagram.com/blucinelab/" target="_blank" rel="noopener">Instagram ↗</a></nav></div><div class="footer-bottom"><span>BluCineLab · Bologna, Italy</span><span>© <span data-current-year>2026</span> · All work credited to its author</span></div></footer>
-  <script src="/blucine.js" defer></script>
+  <footer class="site-footer"><div class="footer-grid"><p class="footer-title">Direction before production.</p><nav class="footer-nav" aria-label="Footer navigation"><a href="/work/">Work</a><a href="/films/">Films</a><a href="/image-practice/">Image practice</a><a href="/people/">People</a><a href="/services/">Services</a><a href="/production-in-italy/">Production in Italy</a><a href="/studio/">Studio</a></nav><nav class="footer-nav" aria-label="Contact"><a href="/start-project/">Start a project</a><a href="mailto:blucinelab@gmail.com">blucinelab@gmail.com</a><a href="https://www.instagram.com/blucinelab/" target="_blank" rel="noopener">Instagram ↗</a></nav></div><div class="footer-bottom"><span>BluCineLab · Bologna, Italy</span><span>© <span data-current-year>2026</span> · All work credited to its author</span></div></footer>
+  <script src="/blucine.js?v=20261221-v12" defer></script>
 </body>
 </html>

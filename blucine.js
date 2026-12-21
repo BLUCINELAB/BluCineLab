@@ -27,70 +27,72 @@ for (const preview of document.querySelectorAll("[data-video-id]")) {
   });
 }
 
-// Keep the primary enquiry route consistent across the static site while
-// preserving direct email links as a secondary fallback when JavaScript is off.
-for (const link of document.querySelectorAll(".header-contact")) {
-  link.setAttribute("href", "/start-project/");
+// Local, anonymous event hooks for future analytics integration. No network request.
+const signal = (action) => document.dispatchEvent(new CustomEvent("blucinelab:engagement", {
+  detail: { action, path: location.pathname }
+}));
+for (const a of document.querySelectorAll('a[href="/start-project/"], a[href="/it/contatti/"]')) {
+  a.addEventListener("click", () => signal("enquiry_open"));
 }
-
 const enquiryForm = document.querySelector("[data-enquiry-form]");
 if (enquiryForm) {
+  const italian = document.documentElement.lang === "it";
+  const status = enquiryForm.querySelector("[data-enquiry-status]");
+  const preview = enquiryForm.querySelector("[data-enquiry-preview]");
+  const previewText = preview.querySelector("textarea");
+  const fields = enquiryForm.querySelector("[data-enquiry-fields]");
   const buildEnquiry = () => {
     const data = new FormData(enquiryForm);
     const value = (name) => String(data.get(name) || "").trim();
     const type = value("project-type") || "Project";
-    const organisation = value("organisation");
-    const detailLines = [
-      `Name: ${value("name")}`,
-      `Email: ${value("email")}`,
-      organisation ? `Organisation: ${organisation}` : "",
-      `Project type: ${type}`,
-      value("location-dates") ? `Location / timing: ${value("location-dates")}` : "",
-      value("budget") ? `Budget: ${value("budget")}` : "",
-      value("reference") ? `Brief / reference link: ${value("reference")}` : ""
-    ].filter(Boolean);
-
+    const org = value("organisation");
     const body = [
-      ...detailLines,
-      "",
-      "Project / problem:",
-      value("brief"),
-      "",
-      `Sent from: ${window.location.href}`
-    ].join("\n");
-
-    return {
-      subject: `Project enquiry — ${type}${organisation ? ` — ${organisation}` : ""}`,
-      body
-    };
+      "Name / Nome: " + value("name"),
+      "Email: " + value("email"),
+      org && "Organisation / Organizzazione: " + org,
+      "Project type / Tipo: " + type,
+      value("location-dates") && "Location / timing: " + value("location-dates"),
+      value("budget") && "Budget: " + value("budget"),
+      value("reference") && "Reference: " + value("reference"),
+      "", "Brief:", value("brief")
+    ].filter(x => x !== false).join("\n");
+    return { subject: "Project enquiry — " + type + (org ? " — " + org : ""), body };
   };
-
-  enquiryForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!enquiryForm.reportValidity()) return;
+  const prepare = () => {
+    if (!enquiryForm.reportValidity()) return null;
     const enquiry = buildEnquiry();
-    window.location.href = `mailto:blucinelab@gmail.com?subject=${encodeURIComponent(enquiry.subject)}&body=${encodeURIComponent(enquiry.body)}`;
-  });
-
-  const copyButton = enquiryForm.querySelector("[data-copy-enquiry]");
-  if (copyButton) {
-    if (!navigator.clipboard?.writeText) {
-      copyButton.hidden = true;
-    } else {
-      copyButton.addEventListener("click", async () => {
-        if (!enquiryForm.reportValidity()) return;
-        const enquiry = buildEnquiry();
-        const original = copyButton.textContent;
-        try {
-          await navigator.clipboard.writeText(`${enquiry.subject}\n\n${enquiry.body}`);
-          copyButton.textContent = "Brief copied";
-        } catch {
-          copyButton.textContent = "Copy unavailable";
-        }
-        window.setTimeout(() => { copyButton.textContent = original; }, 1800);
-      });
+    previewText.value = enquiry.subject + "\n\n" + enquiry.body;
+    preview.hidden = false;
+    return enquiry;
+  };
+  const openDraft = () => {
+    const enquiry = prepare();
+    if (!enquiry) return;
+    const mailto = "mailto:blucinelab@gmail.com?subject=" + encodeURIComponent(enquiry.subject) + "&body=" + encodeURIComponent(enquiry.body);
+    // Long mailto URLs can be truncated by mail clients. Preserve the full local preview instead.
+    if (mailto.length > 1800) {
+      status.textContent = italian ? "Brief pronto. Copialo e incollalo nella tua email." : "Brief ready. Copy it into your email app.";
+      return;
     }
-  }
+    status.textContent = italian ? "Bozza preparata. Controlla la tua app email e invia il messaggio." : "Draft prepared. Check your email app and send it.";
+    signal("enquiry_draft_prepared");
+    location.href = mailto;
+  };
+  enquiryForm.addEventListener("submit", e => { e.preventDefault(); openDraft(); });
+  enquiryForm.querySelector("[data-prepare-enquiry]").addEventListener("click", openDraft);
+  enquiryForm.querySelector("[data-copy-enquiry]").addEventListener("click", async () => {
+    if (!prepare()) return;
+    try {
+      await navigator.clipboard.writeText(previewText.value);
+      status.textContent = italian ? "Brief copiato. Incollalo nella tua email." : "Brief copied. Paste it into your email.";
+      signal("enquiry_brief_copied");
+    } catch {
+      previewText.focus(); previewText.select();
+      status.textContent = italian ? "Seleziona e copia il brief qui sotto." : "Select and copy the brief below.";
+    }
+  });
+  fields.disabled = false;
+  enquiryForm.hidden = false;
 }
 
 // Use native controls without JavaScript; enhance to a discreet, accessible

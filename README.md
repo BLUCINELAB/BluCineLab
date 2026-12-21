@@ -60,3 +60,14 @@ Serve the repository root with any static HTTP server. Root-relative asset paths
 ## Contact
 
 [Start a project](https://blucinelab.it/start-project/) · [blucinelab@gmail.com](mailto:blucinelab@gmail.com) · [Instagram](https://www.instagram.com/blucinelab/)
+
+
+## V1.2 — 2026-12-21
+
+- Selected work immediately follows the homepage manifesto; Il viaggio returns to Work.
+- Film selection collects verified published film links and the existing Secondo corpo clip. It is not a new showreel.
+- Individual team profiles use only existing public roles and confirmed site credits; new portraits require approved image files.
+- IT landing pages, services, studio, team, production, enquiry, films, portfolio and Italian project summaries; extended English case records remain unchanged and linked.
+- Static contact builder is disabled without JS, prepares a draft or copies text locally. No brief is submitted or stored by the website. A true direct submission endpoint requires an approved service.
+- Local anonymous engagement events (document event blucinelab:engagement, action and pathname only) are integration hooks, not deployed analytics. Connect an approved analytics endpoint before counting conversions.
+- Internal language links, canonical metadata and sitemap refreshed; static navigation works without JS.
